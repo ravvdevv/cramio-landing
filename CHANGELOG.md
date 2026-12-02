@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-02
+
+### Self-hosted OTA update 1.0.12
+
+- Publishes the quiz-generation recovery update as OTA bundle `1.0.12` and advances the updater manifest with `minNativeVersion` `1.0.3`.
+- Adds a Retry quiz action after a failed generation, preserving the student's current quiz configuration. Keeps prior versioned OTA bundles available for clients that have not updated.
+
 ## 2026-11-26
 
 ### Favicon standardization for search and devices
