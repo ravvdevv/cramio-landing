@@ -20,11 +20,37 @@
     });
   }
 
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---- seasonal: Christmas snowfall (home only, motion-safe) ----
+  var isHome = !!document.querySelector('.hero');
+  if (isHome && !reduceMotion) {
+    var snow = document.createElement('div');
+    snow.className = 'snow';
+    snow.setAttribute('aria-hidden', 'true');
+    var count = window.innerWidth < 700 ? 18 : 30;
+    for (var s = 0; s < count; s++) {
+      var flake = document.createElement('span');
+      flake.className = 'snowflake';
+      var size = 4 + Math.random() * 6;
+      var left = Math.random() * 100;
+      flake.style.left = left + 'vw';
+      flake.style.width = size.toFixed(1) + 'px';
+      flake.style.height = size.toFixed(1) + 'px';
+      flake.style.opacity = (0.35 + Math.random() * 0.5).toFixed(2);
+      flake.style.animationDuration = (9 + Math.random() * 10).toFixed(2) + 's';
+      flake.style.animationDelay = (-Math.random() * 18).toFixed(2) + 's';
+      flake.style.setProperty('--drift', ((Math.random() - 0.5) * 70).toFixed(0) + 'px');
+      snow.appendChild(flake);
+    }
+    document.body.appendChild(snow);
+  }
+
   // ---- scroll reveal ----
   var targets = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
   if (targets.length === 0) return;
 
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (reduceMotion) {
     targets.forEach(function (el) { el.classList.add('is-visible'); });
     return;
   }

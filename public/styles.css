@@ -257,6 +257,14 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 @keyframes floaty { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
 @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 #30b87450; } 50% { box-shadow: 0 0 0 4px #30b87400; } }
 
+/* ---------- seasonal: Christmas snowfall ---------- */
+.snow { position: fixed; inset: 0; z-index: 30; pointer-events: none; overflow: hidden; }
+.snowflake { position: absolute; top: -12px; display: block; border-radius: 50%; background: rgba(255,255,255,.96); box-shadow: 0 0 0 1px rgba(167,200,255,.55), 0 1px 2px rgba(32,35,59,.08); animation: snow-fall linear infinite; will-change: transform; }
+@keyframes snow-fall {
+  0% { transform: translate3d(0, -5vh, 0); }
+  100% { transform: translate3d(var(--drift, 0px), 110vh, 0); }
+}
+
 /* ---------- responsive ---------- */
 @media (max-width: 1080px) {
   .features, .study-loop { padding-block: 90px; }
@@ -309,7 +317,8 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .button, .feature-card, .workflow-card, .step-row, .faq-item { transition: none; }
-  .tool-strip-track, .hero-spark svg, .closing-spark svg, .hero-float-card, .android-orbit { animation: none !important; }
+  .tool-strip-track, .hero-spark svg, .closing-spark svg, .hero-float-card, .android-orbit, .snowflake { animation: none !important; }
+  .snow { display: none !important; }
   .hero-image-frame img, .stage-icon, .android-mockup, .closing-brand-mark img { transition: none; }
 }
 
