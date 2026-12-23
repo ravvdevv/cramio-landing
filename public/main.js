@@ -28,19 +28,20 @@
     var snow = document.createElement('div');
     snow.className = 'snow';
     snow.setAttribute('aria-hidden', 'true');
-    var count = window.innerWidth < 700 ? 18 : 30;
+    var colors = ['#4d9bff', '#7055d9', '#e24a4a', '#2fa36b', '#f5a623'];
+    var count = window.innerWidth < 700 ? 22 : 38;
     for (var s = 0; s < count; s++) {
       var flake = document.createElement('span');
       flake.className = 'snowflake';
-      var size = 4 + Math.random() * 6;
-      var left = Math.random() * 100;
-      flake.style.left = left + 'vw';
-      flake.style.width = size.toFixed(1) + 'px';
-      flake.style.height = size.toFixed(1) + 'px';
-      flake.style.opacity = (0.35 + Math.random() * 0.5).toFixed(2);
-      flake.style.animationDuration = (9 + Math.random() * 10).toFixed(2) + 's';
-      flake.style.animationDelay = (-Math.random() * 18).toFixed(2) + 's';
-      flake.style.setProperty('--drift', ((Math.random() - 0.5) * 70).toFixed(0) + 'px');
+      flake.textContent = '\u2744';
+      var size = 11 + Math.random() * 10;
+      flake.style.left = (Math.random() * 100).toFixed(2) + 'vw';
+      flake.style.fontSize = size.toFixed(1) + 'px';
+      flake.style.color = colors[s % colors.length];
+      flake.style.opacity = (0.55 + Math.random() * 0.4).toFixed(2);
+      flake.style.animationDuration = (8 + Math.random() * 9).toFixed(2) + 's';
+      flake.style.animationDelay = (-Math.random() * 16).toFixed(2) + 's';
+      flake.style.setProperty('--drift', ((Math.random() - 0.5) * 90).toFixed(0) + 'px');
       snow.appendChild(flake);
     }
     document.body.appendChild(snow);

@@ -95,6 +95,8 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .hero-spark-one { top: -48px; right: 2px; width: 40px; height: 40px; animation: spin 26s linear infinite; }
 .hero-spark-two { bottom: 18px; left: 30px; width: 22px; height: 22px; color: var(--amber); animation: spin 34s linear infinite reverse; animation-delay: -6s; }
 .hero-copy { position: relative; z-index: 1; max-width: 600px; }
+.hero-eyebrows { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.holiday-badge { display: inline-flex; align-items: center; padding: 7px 13px; border: 2px solid var(--ink); border-radius: 999px; background: #e24a4a; color: #fff; box-shadow: 4px 4px 0 var(--ink); font-size: 10px; font-weight: 800; letter-spacing: .14em; transform: rotate(-2deg); }
 .hero h1 { margin: 22px 0 18px; font-family: var(--font-display); font-size: clamp(46px, 5.4vw, 78px); font-weight: 800; letter-spacing: -.045em; line-height: .98; }
 .hero h1 span { color: var(--purple); }
 .hero-description { max-width: 430px; margin: 0; color: #565a6e; font-size: 15px; line-height: 1.85; }
@@ -105,7 +107,8 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .hero-visual { position: relative; min-width: 0; padding: 17px 12px 16px 18px; }
 .hero-visual-top, .hero-visual-caption { display: flex; align-items: center; justify-content: space-between; color: #76798a; font-size: 8.5px; font-weight: 800; letter-spacing: .16em; }
 .hero-visual-top { margin: 0 4px 13px; }
-.hero-image-frame { overflow: hidden; border: 2px solid var(--ink); border-radius: 14px; background: #fff; box-shadow: 10px 10px 0 var(--ink); transform: rotate(1deg); transition: box-shadow .3s ease; }
+.hero-image-frame { position: relative; overflow: hidden; border: 2px solid var(--ink); border-radius: 14px; background: #fff; box-shadow: 10px 10px 0 var(--ink); transform: rotate(1deg); transition: box-shadow .3s ease; }
+.hero-image-frame::after { content: ""; position: absolute; z-index: 2; top: 0; left: 0; right: 0; height: 18px; background: #fff; clip-path: polygon(0 0, 100% 0, 100% 60%, 95% 100%, 90% 60%, 85% 100%, 80% 60%, 75% 100%, 70% 60%, 65% 100%, 60% 60%, 55% 100%, 50% 60%, 45% 100%, 40% 60%, 35% 100%, 30% 60%, 25% 100%, 20% 60%, 15% 100%, 10% 60%, 5% 100%, 0 60%); filter: drop-shadow(0 2px 0 var(--ink)); pointer-events: none; }
 .hero-image-frame:hover { box-shadow: 12px 12px 0 var(--purple); }
 .hero-image-frame img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; transition: transform .7s cubic-bezier(.22, .61, .21, 1); }
 .hero-image-frame:hover img { transform: scale(1.035); }
@@ -258,11 +261,12 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 #30b87450; } 50% { box-shadow: 0 0 0 4px #30b87400; } }
 
 /* ---------- seasonal: Christmas snowfall ---------- */
-.snow { position: fixed; inset: 0; z-index: 30; pointer-events: none; overflow: hidden; }
-.snowflake { position: absolute; top: -12px; display: block; border-radius: 50%; background: rgba(255,255,255,.96); box-shadow: 0 0 0 1px rgba(167,200,255,.55), 0 1px 2px rgba(32,35,59,.08); animation: snow-fall linear infinite; will-change: transform; }
+.snow { position: fixed; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; }
+.snowflake { position: absolute; top: -24px; display: block; line-height: 1; text-shadow: 0 1px 0 rgba(32,35,59,.2); animation: snow-fall linear infinite; will-change: transform; }
 @keyframes snow-fall {
-  0% { transform: translate3d(0, -5vh, 0); }
-  100% { transform: translate3d(var(--drift, 0px), 110vh, 0); }
+  0% { transform: translate3d(0, -5vh, 0) rotate(0deg); }
+  50% { transform: translate3d(var(--drift, 0px), 52vh, 0) rotate(180deg); }
+  100% { transform: translate3d(0, 110vh, 0) rotate(360deg); }
 }
 
 /* ---------- responsive ---------- */
