@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "enabled": true,
-  "version": "1.0.12",
+  "version": "1.0.13",
   "minNativeVersion": "1.0.3",
-  "bundleUrl": "https://cramio.site/updates/1.0.12.zip",
-  "checksum": "003a5dcf99479b7c8275d7ded8edbac90ab50e95a777289b39c30d92adfdd8a1"
+  "bundleUrl": "https://cramio.site/updates/1.0.13.zip",
+  "checksum": "9768304c23117b0c70305c1c546a13e4ac29863ffb62fdc0079e3d166fced50f"
 }
